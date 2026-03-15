@@ -1,0 +1,51 @@
+<!-- deep-analysis.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">深度解析</text>
+  </view>
+
+  <view class="loading-container" wx:if="{{loading}}">
+    <text class="loading-text">正在分析卦象...</text>
+  </view>
+
+  <view class="content" wx:else>
+    <view class="analysis-section">
+      <text class="section-title">所问之事</text>
+      <text class="question-text">{{question}}</text>
+    </view>
+
+    <view class="analysis-section">
+      <text class="section-title">卦象名称</text>
+      <text class="gua-name">{{guaName}}</text>
+    </view>
+
+    <view class="analysis-section">
+      <text class="section-title">分析结果</text>
+      <text class="analysis-result">{{analysisResult}}</text>
+    </view>
+
+    <view class="analysis-section">
+      <text class="section-title">感情预测</text>
+      <text class="prediction-text">{{emotionPrediction}}</text>
+    </view>
+
+    <view class="analysis-section">
+      <text class="section-title">财运预测</text>
+      <text class="prediction-text">{{wealthPrediction}}</text>
+    </view>
+
+    <view class="analysis-section">
+      <text class="section-title">健康预测</text>
+      <text class="prediction-text">{{healthPrediction}}</text>
+    </view>
+
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="saveAnalysis" disabled="{{saved}}">
+        {{saved ? '已保存' : '保存解析'}}
+      </button>
+      <button class="action-btn" bindtap="favoriteAnalysis" disabled="{{favorited}}">
+        {{favorited ? '已收藏' : '收藏解析'}}
+      </button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,385 @@
+/* my.wxss - 美化版 */
+
+/* 全局样式 */
+.page-title {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  margin: 20rpx;
+  border: 1rpx solid #f0f0f0;
+  text-align: center;
+  position: relative;
+}
+
+/* 头像区域 */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.user-avatar {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin: 0 auto 20rpx;
+  border: 4rpx solid #e0e0e0;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.user-avatar:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+/* 更换头像按钮 */
+.edit-avatar-btn {
+  width: 200rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 26rpx;
+  color: #4a90e2;
+  background: #f0f7ff;
+  border: 1rpx solid #4a90e2;
+  border-radius: 30rpx;
+  padding: 0 20rpx;
+  margin: 0;
+}
+
+/* 用户名行 */
+.user-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+  padding: 0 20rpx;
+}
+
+.user-name {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  display: inline-block;
+  line-height: 56rpx;
+  flex: 1;
+  text-align: center;
+}
+
+/* 编辑昵称按钮 */
+.edit-name-btn {
+  font-size: 32rpx;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  vertical-align: middle;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  min-width: auto;
+  min-height: auto;
+  position: absolute;
+  right: 40rpx;
+}
+
+.user-info {
+  display: flex;
+  justify-content: center;
+  gap: 60rpx;
+  margin-bottom: 40rpx;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 功能列表 */
+.function-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.function-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  background: white;
+  border-radius:20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.function-item:hover {
+  transform: translateX(8rpx);
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.function-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-right: 30rpx;
+  background: #f0f7ff;
+  border-radius: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  color: #4a90e2;
+}
+
+.function-text {
+  flex: 1;
+}
+
+.function-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.function-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  color: white;
+  background: linear-gradient(135deg, #4a90e2, #2c3e50);
+  font-weight: bold;
+}
+
+/* 历史记录列表 */
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.record-item:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.record-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.record-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.record-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  width: 16.67%;
+  max-width: 120rpx;
+  min-width: 80rpx;
+  height: 40rpx;
+  line-height: 40rpx;
+  font-size: 18rpx;
+  color: #e74c3c;
+  background: #ffebee;
+  border: 1rpx solid #ffcdd2;
+  border-radius: 6rpx;
+  flex-shrink: 1;
+  padding: 0 10rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 收藏列表 */
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.favorite-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.favorite-item:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.favorite-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.favorite-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.favorite-desc {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 解析结果 */
+.record-analysis {
+  margin-top: 10rpx;
+  padding-top: 10rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.analysis-label {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 5rpx;
+}
+
+.analysis-text {
+  font-size: 22rpx;
+  color: #666;
+  line-height: 32rpx;
+  text-align: justify;
+  word-break: break-all;
+}
+
+/* 展开/收起文本 */
+.toggle-text {
+  font-size: 22rpx;
+  color: #4a90e2;
+  margin-top: 10rpx;
+  cursor: pointer;
+  text-align: right;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 28rpx;
+  background: white;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+/* 登录按钮 */
+.login-btn {
+  width: 80%;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 32rpx;
+  color: white;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  border-radius: 40rpx;
+  border: none;
+  margin: 20rpx auto;
+  box-shadow: 0 8rpx 20rpx rgba(7, 193, 96, 0.3);
+}
+
+/* 用户头像占位符 */
+.user-avatar-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin: 0 auto 30rpx;
+  border: 4rpx solid #e0e0e0;
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 80rpx;
+  color: #999;
+}

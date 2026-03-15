@@ -1,0 +1,69 @@
+<!-- admin.wxml -->
+<view class="container">
+  <text class="page-title">后台管理系统</text>
+  
+  <!-- 标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'users' ? 'active' : ''}}" bindtap="switchTab" data-tab="users">用户管理</view>
+    <view class="tab-item {{currentTab === 'records' ? 'active' : ''}}" bindtap="switchTab" data-tab="records">卦象记录</view>
+    <view class="tab-item {{currentTab === 'favorites' ? 'active' : ''}}" bindtap="switchTab" data-tab="favorites">收藏管理</view>
+  </view>
+
+  <!-- 用户管理 -->
+  <view class="users-list" wx:if="{{currentTab === 'users'}}">
+    <view class="user-item" wx:for="{{users}}" wx:key="_id">
+      <view class="user-content">
+        <text class="user-name">用户：{{item.openid || '未知'}}</text>
+        <text class="user-created">创建时间：{{item.createdAt ? item.createdAt.toLocaleString() : '未知'}}</text>
+      </view>
+      <view class="user-actions">
+        <button class="delete-btn" bindtap="deleteUser" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{users.length === 0}}">
+      <text class="empty-text">暂无用户数据</text>
+    </view>
+  </view>
+
+  <!-- 卦象记录管理 -->
+  <view class="records-list" wx:if="{{currentTab === 'records'}}">
+    <view class="record-item" wx:for="{{records}}" wx:key="_id">
+      <view class="record-content">
+        <view class="record-header">
+          <text class="record-gua">{{item.guaName}}</text>
+          <text class="record-time">{{item.createdAt ? item.createdAt.toLocaleString() : ''}}</text>
+        </view>
+        <text class="record-user">用户：{{item.openid || '未知'}}</text>
+        <text class="record-question" wx:if="{{item.question}}">问：{{item.question}}</text>
+        <text class="record-type">起卦方式：{{item.type === 'time' ? '时间起卦' : '数字起卦'}}</text>
+      </view>
+      <view class="record-actions">
+        <button class="delete-btn" bindtap="deleteRecord" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{records.length === 0}}">
+      <text class="empty-text">暂无卦象记录</text>
+    </view>
+  </view>
+
+  <!-- 收藏管理 -->
+  <view class="favorites-list" wx:if="{{currentTab === 'favorites'}}">
+    <view class="favorite-item" wx:for="{{favorites}}" wx:key="_id">
+      <view class="favorite-content">
+        <view class="favorite-header">
+          <text class="favorite-gua">{{item.guaName}}</text>
+          <text class="favorite-time">{{item.createdAt ? item.createdAt.toLocaleString() : ''}}</text>
+        </view>
+        <text class="favorite-user">用户：{{item.openid || '未知'}}</text>
+        <text class="favorite-question" wx:if="{{item.question}}">问：{{item.question}}</text>
+        <text class="favorite-type">起卦方式：{{item.type === 'time' ? '时间起卦' : '数字起卦'}}</text>
+      </view>
+      <view class="favorite-actions">
+        <button class="delete-btn" bindtap="deleteFavorite" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+    <view class="empty-state" wx:if="{{favorites.length === 0}}">
+      <text class="empty-text">暂无收藏记录</text>
+    </view>
+  </view>
+</view>

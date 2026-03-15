@@ -1,0 +1,137 @@
+<!-- meihua.wxml -->
+<view class="container">
+  <!-- 标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'time' ? 'active' : ''}}" bindtap="switchTab" data-type="time">时间起卦</view>
+    <view class="tab-item {{currentTab === 'number' ? 'active' : ''}}" bindtap="switchTab" data-type="number">数字起卦</view>
+  </view>
+
+  <!-- 公共：所问之事 -->
+  <view class="form-group">
+    <text class="label">所问之事</text>
+    <textarea 
+      class="textarea-field" 
+      placeholder="请输入" 
+      bindinput="onInputQuestion" 
+      value="{{question}}"
+      auto-height
+    />
+  </view>
+
+  <!-- 时间起卦表单 -->
+  <view class="form-section" wx:if="{{currentTab === 'time'}}">
+    <view class="form-group" bindtap="toggleCustomTimePicker">
+      <text class="label">起卦时间</text>
+      <view class="time-display">{{currentTime}}</view>
+    </view>
+    
+    <!-- 时间选择控件 -->
+    <view class="form-group">
+      <text class="label">选择时间</text>
+      <view class="time-selector">
+        <button class="time-btn" bindtap="setTimeToCustom">自定义时间</button>
+      </view>
+    </view>
+    
+    <!-- 自定义时间选择器 -->
+    <view class="form-group" wx:if="{{showCustomTimePicker}}">
+      <text class="label">自定义时间</text>
+      <picker mode="date" bindchange="onDateChange" value="{{customDate}}">
+        <view class="picker-view">{{customDate || '选择日期'}}</view>
+      </picker>
+      <picker mode="time" bindchange="onTimeChange" value="{{customTime}}">
+        <view class="picker-view">{{customTime || '选择时间'}}</view>
+      </picker>
+    </view>
+    
+    <button class="start-btn" bindtap="onStartTimeDivination">开始起卦</button>
+  </view>
+
+  <!-- 数字起卦表单 -->
+  <view class="form-section" wx:if="{{currentTab === 'number'}}">
+    <view class="form-group">
+      <text class="label">输入数字</text>
+      <view class="input-row">
+        <text class="input-label">第一个数</text>
+        <input class="input-field" type="number" placeholder="必填" bindinput="onInputFirst" value="{{firstNum}}" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">第二个数</text>
+        <input class="input-field" type="number" placeholder="必填" bindinput="onInputSecond" value="{{secondNum}}" />
+      </view>
+      <view class="input-row">
+        <text class="input-label">第三个数</text>
+        <input class="input-field" type="number" placeholder="必填" bindinput="onInputThird" value="{{thirdNum}}" />
+      </view>
+    </view>
+    <button class="start-btn" bindtap="onStartDivination">开始起卦</button>
+  </view>
+  <!-- 时间起卦结果区 -->
+  <view class="gua-result" wx:if="{{currentTab === 'time' && timeGuaResult.showResult}}">
+    <text class="result-title">时间起卦结果</text>
+    
+    <view class="gua-name">{{timeGuaResult.guaName}}</view>
+    
+    <!-- 卦象图片展示 -->
+    <view class="gua-image-container" wx:if="{{timeGuaResult.guaImagePath}}">
+      <image class="gua-image" src="{{timeGuaResult.guaImagePath}}" mode="aspectFit" />
+    </view>
+
+    <!-- 六爻文本展示 -->
+    <view class="hexagram">
+      <view class="line" wx:for="{{timeGuaResult.lines}}" wx:key="index">
+        <text class="yao {{item.isMoving ? 'moving' : ''}}">{{item.symbol}}</text>
+        <text class="line-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="gua-text">{{timeGuaResult.guaText}}</view>
+    
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="saveGuaResult" disabled="{{timeGuaResult.saved}}">
+        {{timeGuaResult.saved ? '已保存' : '保存卦象'}}
+      </button>
+      <button class="action-btn" bindtap="favoriteGuaResult" disabled="{{timeGuaResult.favorited}}">
+        {{timeGuaResult.favorited ? '已收藏' : '收藏卦象'}}
+      </button>
+      <button class="action-btn analysis-btn" bindtap="goToDeepAnalysis">
+        深度解析
+      </button>
+    </view>
+  </view>
+
+  <!-- 数字起卦结果区 -->
+  <view class="gua-result" wx:if="{{currentTab === 'number' && numberGuaResult.showResult}}">
+    <text class="result-title">数字起卦结果</text>
+    
+    <view class="gua-name">{{numberGuaResult.guaName}}</view>
+    
+    <!-- 卦象图片展示 -->
+    <view class="gua-image-container" wx:if="{{numberGuaResult.guaImagePath}}">
+      <image class="gua-image" src="{{numberGuaResult.guaImagePath}}" mode="aspectFit" />
+    </view>
+
+    <!-- 六爻文本展示 -->
+    <view class="hexagram">
+      <view class="line" wx:for="{{numberGuaResult.lines}}" wx:key="index">
+        <text class="yao {{item.isMoving ? 'moving' : ''}}">{{item.symbol}}</text>
+        <text class="line-desc {{item.isMoving ? 'line-desc-moving' : ''}}">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="gua-text">{{numberGuaResult.guaText}}</view>
+    
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="saveGuaResult" disabled="{{numberGuaResult.saved}}">
+        {{numberGuaResult.saved ? '已保存' : '保存卦象'}}
+      </button>
+      <button class="action-btn" bindtap="favoriteGuaResult" disabled="{{numberGuaResult.favorited}}">
+        {{numberGuaResult.favorited ? '已收藏' : '收藏卦象'}}
+      </button>
+      <button class="action-btn analysis-btn" bindtap="goToDeepAnalysis">
+        深度解析
+      </button>
+    </view>
+  </view>
+
+</view>

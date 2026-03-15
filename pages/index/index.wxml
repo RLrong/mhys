@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="header-section">
+    <text class="app-title">梅花易数</text>
+    <text class="app-subtitle">传承千年智慧，洞察人生奥秘</text>
+  </view>
+
+  <view class="intro-card">
+    <view class="intro-header">
+      <text class="intro-title">什么是梅花易数？</text>
+    </view>
+    <view class="intro-content">
+      <text class="intro-text">梅花易数，又称梅花易术，是中国古代占卜方法之一，相传为北宋邵雍所创。因其起卦灵活、断卦精准而流传至今。</text>
+    </view>
+    <view class="intro-features">
+      <view class="feature-item">
+        <view class="feature-icon">🌸</view>
+        <text class="feature-text">起卦灵活</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">🎯</view>
+        <text class="feature-text">断卦精准</text>
+      </view>
+      <view class="feature-item">
+        <view class="feature-icon">📜</view>
+        <text class="feature-text">历史悠久</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-start">
+    <text class="section-title">快速开始</text>
+    <view class="start-buttons">
+      <button class="start-btn" bindtap="goToMeihua">
+        <view class="btn-icon">🔮</view>
+        <text class="btn-text">开始起卦</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="methods-section">
+    <text class="section-title">起卦方式</text>
+    <view class="methods-grid">
+      <view class="method-card" bindtap="goToTimeDivination">
+        <view class="method-icon">⏰</view>
+        <text class="method-name">时间起卦</text>
+        <text class="method-desc">根据时间起卦</text>
+      </view>
+      <view class="method-card" bindtap="goToNumberDivination">
+        <view class="method-icon">🔢</view>
+        <text class="method-name">数字起卦</text>
+        <text class="method-desc">输入数字起卦</text>
+      </view>
+    </view>
+  </view>
+</view>

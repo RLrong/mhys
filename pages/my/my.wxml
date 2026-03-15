@@ -1,0 +1,92 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <!-- 头像区域 -->
+    <view class="avatar-section">
+      <view class="user-avatar" wx:if="{{userInfo.avatar}}" bindtap="previewAvatar">
+        <image class="avatar-image" src="{{userInfo.avatar}}" mode="aspectFill" />
+      </view>
+      <view class="user-avatar" wx:else bindtap="previewAvatar">👤</view>
+    </view>
+    
+    <!-- 用户名和编辑按钮 -->
+    <view class="user-name-row">
+      <text class="user-name">{{userInfo.name}}</text>
+      <button class="edit-name-btn" bindtap="editNickName">✏️</button>
+    </view>
+    
+    <view class="user-info">
+      <view class="info-item">
+        <text class="info-value">{{userInfo.records}}</text>
+        <text class="info-label">卦象记录</text>
+      </view>
+      <view class="info-item">
+        <text class="info-value">{{userInfo.favorites}}</text>
+        <text class="info-label">收藏</text>
+      </view>
+      <view class="info-item">
+        <text class="info-value">{{userInfo.shares}}</text>
+        <text class="info-label">分享</text>
+      </view>
+    </view>
+    
+    <!-- 未登录时显示登录按钮 -->
+    <button class="login-btn" bindtap="login" wx:if="{{!userInfo.avatar}}">登录/注册</button>
+  </view>
+
+  <!-- 标签栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'records' ? 'active' : ''}}" bindtap="switchTab" data-tab="records">历史记录</view>
+    <view class="tab-item {{currentTab === 'favorites' ? 'active' : ''}}" bindtap="switchTab" data-tab="favorites">我的收藏</view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="content-section" wx:if="{{currentTab === 'records'}}">
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">开始起卦后，记录会显示在这里</text>
+    </view>
+    <view wx:else class="record-list">
+      <view class="record-item" wx:for="{{records}}" wx:key="_id">
+        <view class="record-content" bindtap="toggleAnalysis" data-id="{{item._id}}" data-type="records">
+          <text class="record-title">{{item.guaName}}</text>
+          <text class="record-desc">{{item.question || '无问题描述'}}</text>
+          <view class="record-analysis" wx:if="{{item.analysisResult && expandedItems[item._id]}}">
+            <text class="analysis-label">解析结果：</text>
+            <text class="analysis-text">{{item.analysisResult}}</text>
+          </view>
+          <text class="toggle-text" wx:if="{{item.analysisResult}}">
+            {{expandedItems[item._id] ? '收起解析' : '查看解析'}}
+          </text>
+        </view>
+        <button class="delete-btn" bindtap="deleteRecord" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收藏 -->
+  <view class="content-section" wx:if="{{currentTab === 'favorites'}}">
+    <view wx:if="{{favorites.length === 0}}" class="empty-state">
+      <text class="empty-icon">⭐</text>
+      <text class="empty-text">暂无收藏</text>
+      <text class="empty-hint">收藏喜欢的卦象后会显示在这里</text>
+    </view>
+    <view wx:else class="favorite-list">
+      <view class="favorite-item" wx:for="{{favorites}}" wx:key="_id">
+        <view class="favorite-content" bindtap="toggleAnalysis" data-id="{{item._id}}" data-type="favorites">
+          <text class="favorite-title">{{item.guaName}}</text>
+          <text class="favorite-desc">{{item.question || '无问题描述'}}</text>
+          <view class="record-analysis" wx:if="{{item.analysisResult && expandedItems[item._id]}}">
+            <text class="analysis-label">解析结果：</text>
+            <text class="analysis-text">{{item.analysisResult}}</text>
+          </view>
+          <text class="toggle-text" wx:if="{{item.analysisResult}}">
+            {{expandedItems[item._id] ? '收起解析' : '查看解析'}}
+          </text>
+        </view>
+        <button class="delete-btn" bindtap="deleteFavorite" data-id="{{item._id}}">取消收藏</button>
+      </view>
+    </view>
+  </view>
+</view>

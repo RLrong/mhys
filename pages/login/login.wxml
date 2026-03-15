@@ -1,0 +1,21 @@
+<view class="login-container">
+  <view class="login-card">
+    <view class="logo">🔮</view>
+    <text class="app-name">梅花易数</text>
+    <text class="welcome-text">欢迎使用梅花易数小程序</text>
+    
+    <view class="login-methods">
+      <button class="wechat-login-btn" bindtap="onWechatLogin">
+        <text class="wechat-icon">💬</text>
+        <text class="login-text">微信登录</text>
+      </button>
+      
+      <button class="anonymous-login-btn" bindtap="anonymousLogin">
+        <text class="anonymous-icon">👤</text>
+        <text class="login-text">匿名登录</text>
+      </button>
+    </view>
+    
+    <text class="privacy-text">登录即表示同意《用户协议》和《隐私政策》</text>
+  </view>
+</view>

@@ -1,0 +1,234 @@
+/* admin.wxss */
+
+/* 全局样式 */
+.page-title {
+  text-align: center;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 40rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 2rpx solid #eee;
+}
+
+.container {
+  padding: 30rpx;
+  background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: white;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active {
+  color: white;
+  background: linear-gradient(135deg, #4a90e2, #2c3e50);
+  font-weight: bold;
+}
+
+/* 用户列表 */
+.users-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.user-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.user-item:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.user-content {
+  margin-bottom: 20rpx;
+}
+
+.user-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.user-created {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.user-actions {
+  text-align: right;
+}
+
+/* 卦象记录列表 */
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.record-item:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.record-gua {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-user {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.record-question {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.record-type {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+}
+
+.record-actions {
+  margin-top: 20rpx;
+  text-align: right;
+}
+
+/* 收藏列表 */
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.favorite-item {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+}
+
+.favorite-item:hover {
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.08);
+}
+
+.favorite-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.favorite-gua {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.favorite-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.favorite-user {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.favorite-question {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.favorite-type {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+}
+
+.favorite-actions {
+  margin-top: 20rpx;
+  text-align: right;
+}
+
+/* 删除按钮 */
+.delete-btn {
+  width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  font-size: 26rpx;
+  color: #e74c3c;
+  background: #ffebee;
+  border: 1rpx solid #ffcdd2;
+  border-radius: 30rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+  font-size: 28rpx;
+  background: white;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}

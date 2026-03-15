@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+  },
+  "navigationBarTitleText": "起卦方式",
+        "navigationBarBackgroundColor": "#000FFF",
+        "enablePullDownRefresh": true,
+        "backgroundTextStyle": "light"
+}

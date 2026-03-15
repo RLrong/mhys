@@ -1,0 +1,195 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+  padding: 30rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -100rpx;
+  right: -100rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 144, 226, 0.1) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.login-container::after {
+  content: '';
+  position: absolute;
+  bottom: -100rpx;
+  left: -100rpx;
+  width: 300rpx;
+  height: 300rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(44, 62, 80, 0.1) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 600rpx;
+  background: white;
+  border-radius: 32rpx;
+  padding: 60rpx 40rpx;
+  box-shadow: 0 12rpx 32rpx rgba(0, 0, 0, 0.1);
+  text-align: center;
+  border: 1rpx solid #f0f0f0;
+}
+
+.logo {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.app-name {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2c3e50;
+  margin-bottom: 20rpx;
+  letter-spacing: 4rpx;
+}
+
+.welcome-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 60rpx;
+  line-height: 1.6;
+}
+
+.login-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  margin-bottom: 40rpx;
+}
+
+.wechat-login-btn {
+  height: 96rpx;
+  background: linear-gradient(135deg, #07C160, #05AE53);
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(7, 193, 96, 0.3);
+  transition: all 0.3s ease;
+}
+
+.wechat-login-btn::after {
+  border: none;
+}
+
+.wechat-login-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 28rpx rgba(7, 193, 96, 0.4);
+}
+
+.wechat-icon {
+  font-size: 40rpx;
+}
+
+.anonymous-login-btn {
+  height: 96rpx;
+  background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+  border-radius: 48rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.anonymous-login-btn::after {
+  border: none;
+}
+
+.anonymous-login-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 12rpx 28rpx rgba(0, 0, 0, 0.15);
+}
+
+.anonymous-icon {
+  font-size: 40rpx;
+}
+
+.login-text {
+  font-size: 32rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin: 20rpx 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 2rpx;
+  background: #e0e0e0;
+}
+
+.divider-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.privacy-text {
+  font-size: 20rpx;
+  color: #999;
+  line-height: 1.5;
+  text-align: center;
+  padding: 0 20rpx;
+}
+
+.privacy-text::before,
+.privacy-text::after {
+  content: '';
+  display: block;
+  height: 1rpx;
+  background: #e0e0e0;
+  margin: 16rpx 0;
+}
+
+/* 响应式设计 */
+@media screen and (max-width: 375px) {
+  .login-card {
+    padding: 40rpx 30rpx;
+  }
+  
+  .logo {
+    font-size: 100rpx;
+  }
+  
+  .app-name {
+    font-size: 40rpx;
+  }
+  
+  .wechat-login-btn,
+  .anonymous-login-btn {
+    height: 88rpx;
+  }
+}

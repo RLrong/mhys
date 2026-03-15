@@ -1,0 +1,94 @@
+/* deep-analysis.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 51rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+}
+
+.loading-text {
+  font-size: 43rpx;
+  color: #666;
+}
+
+.content {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.analysis-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 35rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.question-text {
+  font-size: 27rpx;
+  color: #666;
+  line-height: 51rpx;
+}
+
+.gua-name {
+  font-size: 35rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.analysis-result {
+  font-size: 27rpx;
+  color: #666;
+  line-height: 51rpx;
+  text-align: justify;
+}
+
+.prediction-text {
+  font-size: 27rpx;
+  color: #666;
+  line-height: 51rpx;
+  text-align: justify;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30rpx;
+}
+
+.action-btn {
+  flex: 1;
+  margin: 0 10rpx;
+  padding: 17rpx;
+  font-size: 35rpx;
+  border-radius: 25rpx;
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.action-btn:disabled {
+  background-color: #e0e0e0;
+  color: #999;
+}
